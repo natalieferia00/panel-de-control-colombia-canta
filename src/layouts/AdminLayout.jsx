@@ -1,9 +1,7 @@
-// src/layouts/AdminLayout.jsx
 import { useState } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import '../styles/admin.css';
 
-// Recibimos onLogout como prop desde App.jsx
 export default function AdminLayout({ onLogout }) {
   const location = useLocation();
   const [menuAbierto, setMenuAbierto] = useState(false);

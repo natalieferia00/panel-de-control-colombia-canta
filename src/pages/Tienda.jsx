@@ -1,7 +1,5 @@
-// src/pages/Tienda.jsx
 import { useState } from 'react';
 
-// Productos iniciales simulados alineados con la landing pública
 const PRODUCTOS_INICIALES = [
   { id: '1', nombre: 'Hoodie Tradición Colombiana', categoria: 'Hoodies', precio: 120000, stock: 12, talla: 'M', emoji: '' },
   { id: '2', nombre: 'Polera Concierto 2026', categoria: 'Poleras', precio: 55000, stock: 4, talla: 'S', emoji: '' },
@@ -13,7 +11,6 @@ export default function Tienda() {
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState(null);
 
-  // Estado del formulario dinámico
   const [formData, setFormData] = useState({
     nombre: '',
     categoria: 'Poleras',
@@ -23,14 +20,12 @@ export default function Tienda() {
     emoji: ''
   });
 
-  // Abrir modal para crear producto nuevo
   const handleCreateOpen = () => {
     setEditingId(null);
     setFormData({ nombre: '', categoria: 'Poleras', precio: '', stock: '', talla: 'M', emoji: '👕' });
     setShowModal(true);
   };
 
-  // Abrir modal cargado con datos para editar producto
   const handleEditOpen = (producto) => {
     setEditingId(producto.id);
     setFormData({
@@ -44,7 +39,6 @@ export default function Tienda() {
     setShowModal(true);
   };
 
-  // Manejar creación o edición al enviar el formulario
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -55,10 +49,8 @@ export default function Tienda() {
     };
 
     if (editingId) {
-      // Editar producto existente
       setProductos(productos.map(p => p.id === editingId ? { ...p, ...datosFormateados } : p));
     } else {
-      // Crear nuevo producto
       const nuevoProducto = {
         id: String(Date.now()),
         ...datosFormateados
@@ -68,7 +60,6 @@ export default function Tienda() {
     setShowModal(false);
   };
 
-  // Eliminar un producto del inventario
   const handleDelete = (id) => {
     if (window.confirm('¿Estás seguro de que deseas eliminar este artículo de la tienda?')) {
       setProductos(productos.filter(p => p.id !== id));

@@ -1,7 +1,7 @@
-// src/pages/Mensajes.jsx
+
 import { useState } from 'react';
 
-// Datos iniciales simulados con consultas reales que llegarían a la fundación
+
 const MENSAJES_INICIALES = [
   {
     id: '1',
@@ -38,9 +38,8 @@ const MENSAJES_INICIALES = [
 export default function Mensajes() {
   const [mensajes, setMensajes] = useState(MENSAJES_INICIALES);
   const [mensajeSeleccionado, setMensajeSeleccionado] = useState(MENSAJES_INICIALES[0]);
-  const [filtro, setFiltro] = useState('Todos'); // 'Todos', 'No Leídos'
+  const [filtro, setFiltro] = useState('Todos'); 
 
-  // Marcar un mensaje como leído e intercambiar paneles
   const seleccionarMensaje = (msg) => {
     setMensajeSeleccionado(msg);
     if (!msg.leido) {
@@ -48,7 +47,6 @@ export default function Mensajes() {
     }
   };
 
-  // Eliminar un mensaje de la bandeja de entrada
   const handleEliminarMensaje = (id) => {
     if (window.confirm('¿Estás segura de que deseas eliminar este mensaje de la bandeja de entrada?')) {
       const nuevoListado = mensajes.filter(m => m.id !== id);
@@ -57,7 +55,6 @@ export default function Mensajes() {
     }
   };
 
-  // Filtrar el listado según la píldora activa
   const mensajesFiltrados = mensajes.filter(m => {
     if (filtro === 'No Leídos') return !m.leido;
     return true;
@@ -65,7 +62,6 @@ export default function Mensajes() {
 
   return (
     <div className="admin-view">
-      {/* CABECERA */}
       <div className="admin-view-header">
         <div>
           <span style={{ color: 'var(--amarillo)', fontSize: '11px', fontWeight: '800', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
@@ -75,7 +71,6 @@ export default function Mensajes() {
         </div>
       </div>
 
-      {/* FILTROS DE LECTURA DE BAJO IMPACTO */}
       <div style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
         {['Todos', 'No Leídos'].map((opt) => (
           <button
@@ -98,10 +93,8 @@ export default function Mensajes() {
         ))}
       </div>
 
-      {/* DOBLE COLUMNA RESPONSIVE (Alineada 100% a la izquierda usando la clase del CSS) */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '24px', alignItems: 'start', width: '100%' }} className="form-grid-2">
         
-        {/* COLUMNA IZQUIERDA: LISTADO DE REMITENTES */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxHeight: '600px', overflowY: 'auto' }}>
           {mensajesFiltrados.map((msg) => (
             <div
@@ -118,7 +111,6 @@ export default function Mensajes() {
                 position: 'relative'
               }}
             >
-              {/* Punto de notificación de mensajes sin leer */}
               {!msg.leido && (
                 <span style={{ position: 'absolute', top: '22px', right: '20px', width: '8px', height: '8px', background: 'var(--amarillo)', borderRadius: '50%' }} />
               )}
@@ -143,12 +135,10 @@ export default function Mensajes() {
           )}
         </div>
 
-        {/* COLUMNA DERECHA: PANEL DE LECTURA E INFORMACIÓN */}
         <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-premium)', borderRadius: '16px', padding: '32px', minHeight: '450px', display: 'flex', flexDirection: 'column' }}>
           {mensajeSeleccionado ? (
             <div style={{ display: 'flex', flexDirection: 'column', height: '100%', flexGrow: 1 }}>
               
-              {/* Cabecera Interna de Asunto */}
               <div style={{ borderBottom: '1px solid var(--border-premium)', paddingBottom: '20px', marginBottom: '24px' }}>
                 <span style={{ fontSize: '11px', color: 'var(--amarillo)', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   Asunto Recibido
@@ -157,7 +147,6 @@ export default function Mensajes() {
                   {mensajeSeleccionado.asunto}
                 </h4>
                 
-                {/* Cuadro Clínico de Datos del Cliente */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', background: '#07090e', padding: '14px 18px', borderRadius: '12px', border: '1px solid var(--border-premium)' }}>
                   <div>
                     <span style={{ display: 'block', fontSize: '10px', color: 'var(--texto-s)', textTransform: 'uppercase', fontWeight: '700' }}>Remitente</span>
@@ -174,7 +163,6 @@ export default function Mensajes() {
                 </div>
               </div>
 
-              {/* Contenido Completo del Mensaje */}
               <div style={{ flexGrow: 1, marginBottom: '32px' }}>
                 <span style={{ display: 'block', fontSize: '11px', color: 'var(--texto-s)', textTransform: 'uppercase', fontWeight: '700', marginBottom: '8px' }}>Mensaje:</span>
                 <p style={{ color: '#fff', fontSize: '14px', lineHeight: '1.6', whiteSpace: 'pre-line', background: 'var(--bg-input)', padding: '20px', borderRadius: '12px', border: '1px solid var(--border-premium)' }}>
@@ -182,7 +170,6 @@ export default function Mensajes() {
                 </p>
               </div>
 
-              {/* Acciones de Contacto */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-premium)', paddingTop: '20px', marginTop: 'auto' }}>
                 <button
                   onClick={() => handleEliminarMensaje(mensajeSeleccionado.id)}

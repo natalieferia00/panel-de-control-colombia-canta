@@ -1,4 +1,3 @@
-// src/pages/Login.jsx
 import { useState } from 'react';
 
 export default function Login({ onLoginSimulado }) {
@@ -7,7 +6,6 @@ export default function Login({ onLoginSimulado }) {
 
   const handleEntrar = (e) => {
     e.preventDefault();
-    // Simulación de autenticación exitosa local
     if (correo && password) {
       onLoginSimulado();
     }

@@ -1,7 +1,5 @@
-// src/pages/Noticias.jsx
 import { useState } from 'react';
 
-// Datos iniciales de ejemplo basados en el feed de noticias de tu plataforma
 const NOTICIAS_INICIALES = [
   { id: '1', titulo: 'Gran lanzamiento de la Escuela de Música en el Sector Estadio', fecha: '28 de Mayo, 2026', categoria: 'Institucional', slug: 'lanzamiento-escuela-estadio' },
   { id: '2', titulo: 'Colombia Canta y Encanta prepara su delegación para la Gira USA 2026', fecha: '15 de Mayo, 2026', categoria: 'Giras', slug: 'preparativos-gira-usa' },
@@ -13,7 +11,6 @@ export default function Noticias() {
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState(null);
 
-  // Estado del formulario dinámico
   const [formData, setFormData] = useState({
     titulo: '',
     categoria: 'Institucional',
@@ -21,7 +18,6 @@ export default function Noticias() {
     slug: ''
   });
 
-  // Generador automático de Slugs amigables para las URLs de tu blog
   const generarSlug = (texto) => {
     return texto
       .toLowerCase()
@@ -30,24 +26,21 @@ export default function Noticias() {
       .replace(/ +/g, '-');
   };
 
-  // Manejar cambio de título para actualizar automáticamente el slug sugerido
   const handleTituloChange = (e) => {
     const nuevoTitulo = e.target.value;
     setFormData({
       ...formData,
       titulo: nuevoTitulo,
-      slug: editingId ? formData.slug : generarSlug(nuevoTitulo) // Solo auto-genera si es nuevo
+      slug: editingId ? formData.slug : generarSlug(nuevoTitulo) 
     });
   };
 
-  // Abrir modal limpio para redactar noticia
   const handleCreateOpen = () => {
     setEditingId(null);
     setFormData({ titulo: '', categoria: 'Institucional', fecha: '03 de Junio, 2026', slug: '' });
     setShowModal(true);
   };
 
-  // Abrir modal cargado con datos para editar la noticia
   const handleEditOpen = (noticia) => {
     setEditingId(noticia.id);
     setFormData({
@@ -59,12 +52,10 @@ export default function Noticias() {
     setShowModal(true);
   };
 
-  // Procesar envío del formulario (Creación o Edición)
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (editingId) {
-      // Editar noticia existente
       setNoticias(noticias.map(n => n.id === editingId ? { ...n, ...formData } : n));
     } else {
       // Publicar nueva noticia
@@ -72,7 +63,7 @@ export default function Noticias() {
         id: String(Date.now()),
         ...formData
       };
-      setNoticias([nuevaNoticia, ...noticias]); // Las más nuevas aparecen primero
+      setNoticias([nuevaNoticia, ...noticias]); 
     }
     setShowModal(false);
   };

@@ -1,5 +1,3 @@
-// src/pages/Dashboard.jsx
-
 export default function Dashboard() {
   return (
     <div className="admin-view">

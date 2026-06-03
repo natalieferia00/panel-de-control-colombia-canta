@@ -13,10 +13,9 @@ const dataInscripciones = [
 const dataTienda = [
   { name: 'Hoodies', value: 45 },
   { name: 'Poleras', value: 35 },
-  { name: 'Instrumentos', value: 20 }, // Cambiado en sintonía con "Captura de pantalla 2026-06-03 a la(s) 1.58.16 p.m..png"
+  { name: 'Instrumentos', value: 20 }, 
 ];
 
-// Paleta: Rosado Corporativo, Blanco Puro y Gris de Contraste
 const COLORES_TIENDA = ['#ff5a80', '#ffffff', '#222222'];
 
 export default function Dashboard() {

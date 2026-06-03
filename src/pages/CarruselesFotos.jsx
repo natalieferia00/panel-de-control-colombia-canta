@@ -1,14 +1,9 @@
-// src/pages/CarruselesFotos.jsx
 import { useState } from 'react';
 
-// Mapeo inicial de fotos y videos de la landing page pública
 const INVENTARIO_MULTIMEDIA_GLOBAL = [
-  /* --- FOTOS --- */
   { id: '1', tipo: 'Foto', seccion: 'Hero Principal', descripcion: 'Imagen principal niños con instrumentos', asset: 'hero.webp', formato: 'WebP' },
   { id: '2', tipo: 'Foto', seccion: 'Historia & Legado', descripcion: 'Fondo rojo degradado con nota musical', asset: 'historia-rojo.webp', formato: 'WebP' },
   { id: '3', tipo: 'Foto', seccion: 'Aliados (Logos)', descripcion: 'Logo Co·Crea', asset: 'aliado-cocrea.webp', formato: 'WebP' },
-  
-  /* --- VIDEOS --- */
   { id: '4', tipo: 'Video', seccion: 'Hero Principal', descripcion: 'Video promocional Institucional 2026', asset: 'https://youtube.com/watch?v=video1', formato: 'YouTube Link' },
   { id: '5', tipo: 'Video', seccion: 'Historia & Legado', descripcion: 'Presentación Elenco de Danza en Medellín', asset: 'https://youtube.com/watch?v=video2', formato: 'YouTube Link' }
 ];
@@ -16,11 +11,9 @@ const INVENTARIO_MULTIMEDIA_GLOBAL = [
 export default function CarruselesFotos() {
   const [galeria, setGaleria] = useState(INVENTARIO_MULTIMEDIA_GLOBAL);
   const [filtroSeccion, setFiltroSeccion] = useState('Todas');
-  const [filtroTipo, setFiltroTipo] = useState('Todos'); // 'Todos', 'Foto', 'Video'
+  const [filtroTipo, setFiltroTipo] = useState('Todos'); 
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState(null);
-
-  // Estado del formulario dinámico de control
   const [formData, setFormData] = useState({
     tipo: 'Foto',
     seccion: 'Hero Principal',
@@ -37,14 +30,12 @@ export default function CarruselesFotos() {
     'Footer'
   ];
 
-  // Abrir modal limpio para añadir asset
   const handleCreateOpen = () => {
     setEditingId(null);
     setFormData({ tipo: 'Foto', seccion: 'Hero Principal', descripcion: '', asset: '' });
     setShowModal(true);
   };
 
-  // Abrir modal con datos cargados para editar
   const handleEditOpen = (item) => {
     setEditingId(item.id);
     setFormData({
@@ -56,11 +47,9 @@ export default function CarruselesFotos() {
     setShowModal(true);
   };
 
-  // Ejecutar el Submit del Formulario (Crear o Actualizar)
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Limpiar la ruta si es un archivo local subido por input
     const esUrl = formData.asset.startsWith('http://') || formData.asset.startsWith('https://');
     const nombreAsset = esUrl ? formData.asset : formData.asset.split('\\').pop().toLowerCase().replace(/ /g, '-');
 
@@ -73,10 +62,8 @@ export default function CarruselesFotos() {
     };
 
     if (editingId) {
-      // Acción: EDITAR
       setGaleria(galeria.map(item => item.id === editingId ? { ...item, ...datosGuardados } : item));
     } else {
-      // Acción: CREAR
       const nuevoAsset = {
         id: String(Date.now()),
         ...datosGuardados
@@ -87,14 +74,12 @@ export default function CarruselesFotos() {
     setShowModal(false);
   };
 
-  // Acción: ELIMINAR
   const handleDelete = (id, descripcion) => {
     if (window.confirm(`¿Estás segura de que deseas eliminar permanentemente de la web: "${descripcion}"?`)) {
       setGaleria(galeria.filter(item => item.id !== id));
     }
   };
 
-  // Filtrado cruzado inteligente (Por sección + Por Tipo de medio)
   const galeriaFiltrada = galeria.filter(item => {
     const coincideSeccion = filtroSeccion === 'Todas' || item.seccion === filtroSeccion;
     const coincideTipo = filtroTipo === 'Todos' || item.tipo === filtroTipo;

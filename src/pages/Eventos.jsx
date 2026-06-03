@@ -1,7 +1,5 @@
-// src/pages/Eventos.jsx
 import { useState } from 'react';
 
-// Datos iniciales de la agenda cultural basados en tu web pública
 const EVENTOS_INICIALES = [
   { id: '1', titulo: 'Bambucos en Disney Spring', ciudad: 'Orlando, USA', fecha: 'MAY 15', tipo: 'Giras' },
   { id: '2', titulo: 'Gira USA 2026: Herencia', ciudad: 'Miami, Florida', fecha: 'JUN 20', tipo: 'Giras' },
@@ -13,10 +11,8 @@ export default function Eventos() {
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState(null);
 
-  // Filtro activo para simular las píldoras de la web ("Todos", "Giras", "Conciertos")
   const [filtroActivo, setFiltroActivo] = useState('Todos');
 
-  // Estado del formulario de creación/edición
   const [formData, setFormData] = useState({
     titulo: '',
     ciudad: '',
