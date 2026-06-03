@@ -1,0 +1,497 @@
+/* ==========================================================================
+   1. VARIABLES DE DISEÑO & CONFIGURACIÓN BASE
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-dark: #000000;         /* Negro absoluto fiel a la web pública */
+  --bg-surface: #0b0d13;      /* Gris grafito ultra oscuro para tarjetas y modales */
+  --bg-input: #131622;        /* Gris pizarra para campos de texto */
+  --gris-destacado: #e2e8f0;  /* Gris platino premium (reemplaza al rosado) */
+  --border-premium: #1c2030;  /* Bordes finos y limpios */
+  --texto-p: #ffffff;         /* Blanco puro para títulos principales */
+  --texto-s: #64748b;         /* Gris apagado para descripciones y subtítulos */
+  --amarillo: #f5c800;        /* Amarillo oro para acentos de marca */
+  --font-cuerpo: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--texto-p);
+  font-family: var(--font-cuerpo);
+  -webkit-font-smoothing: antialiased;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. ESTRUCTURA GLOBAL & LAYOUT (SIDEBAR + MAIN)
+   ========================================================================== */
+.admin-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  width: 280px;
+  background-color: var(--bg-dark);
+  border-right: 1px solid var(--border-premium);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.admin-logo h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.admin-logo h3 span {
+  color: var(--gris-destacado);
+}
+
+.admin-logo p {
+  font-size: 11px;
+  color: var(--amarillo);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 48px;
+  flex-grow: 1;
+}
+
+.admin-nav a {
+  color: var(--texto-s);
+  text-decoration: none;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.admin-nav a:hover, .admin-nav a.active {
+  color: #fff;
+  background: #0f121d;
+}
+
+.admin-nav a.active {
+  border-left: 3px solid var(--gris-destacado);
+  border-radius: 0 12px 12px 0;
+  padding-left: 15px;
+}
+
+.admin-logout {
+  background: #0b0d13;
+  border: 1px solid var(--border-premium);
+  color: var(--texto-s);
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.admin-logout:hover {
+  color: #fff;
+  background: #131622;
+  border-color: var(--texto-s);
+}
+
+/* Área de Contenido Principal (100% Izquierda alineada) */
+.admin-main {
+  flex-grow: 1;
+  margin-left: 280px;
+  background-color: var(--bg-dark);
+  width: calc(100% - 280px);
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-header {
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-premium);
+  width: 100%;
+}
+
+.admin-header h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.admin-user {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--amarillo);
+  background: rgba(245, 200, 0, 0.03);
+  border: 1px solid rgba(245, 200, 0, 0.1);
+  padding: 6px 16px;
+  border-radius: 100px;
+}
+
+.admin-content {
+  padding: 40px;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ==========================================================================
+   3. COMPONENTES (CABECERAS, TARJETAS, BOTONES Y BADGES)
+   ========================================================================== */
+.admin-view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  border-bottom: 1px solid var(--border-premium);
+  padding-bottom: 24px;
+}
+
+.admin-view-header h3 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.admin-stat-card {
+  background: var(--bg-surface);
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--border-premium);
+  transition: border-color 0.2s;
+}
+
+.admin-stat-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.admin-stat-card h4 {
+  font-size: 11px;
+  color: var(--texto-s);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.stat-value {
+  display: block;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 8px;
+  color: #fff;
+}
+
+.admin-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #131622;
+  color: #94a3b8;
+  border: 1px solid var(--border-premium);
+}
+
+.admin-btn-primary {
+  background: var(--gris-destacado);
+  color: #000000;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.admin-btn-primary:hover {
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   4. TABLAS RESPONSIVAS
+   ========================================================================== */
+.admin-table-container {
+  background: var(--bg-surface);
+  border-radius: 16px;
+  border: 1px solid var(--border-premium);
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-table-header-tools {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-premium);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table th, .admin-table td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-premium);
+  font-size: 14px;
+}
+
+.admin-table th {
+  color: var(--texto-s);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.admin-btn-action {
+  background: transparent;
+  border: 1px solid var(--border-premium);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+  margin-right: 6px;
+}
+
+.admin-btn-action:hover {
+  background: #131622;
+  border-color: var(--texto-s);
+}
+
+.btn-delete:hover {
+  background: rgba(232, 52, 26, 0.1) !important;
+  border-color: #e8341a !important;
+  color: #ff6b57 !important;
+}
+
+/* ==========================================================================
+   5. MODALES INTERACTIVOS & FORMULARIOS (CRUD MULTIMEDIA)
+   ========================================================================== */
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  padding: 24px;
+}
+
+.admin-modal {
+  background: var(--bg-surface);
+  border-radius: 20px;
+  border: 1px solid var(--border-premium);
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalFadeIn {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.admin-modal-header {
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--border-premium);
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.admin-modal form {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--texto-s);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+  background: var(--bg-input);
+  border: 1px solid var(--border-premium);
+  padding: 14px 16px;
+  border-radius: 12px;
+  color: #fff;
+  font-family: var(--font-cuerpo);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--texto-s);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.btn-cancel {
+  background: transparent;
+  border: 1px solid var(--border-premium);
+  color: var(--texto-s);
+  padding: 12px 24px;
+  border-radius: 100px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-cancel:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.02);
+}
+
+.admin-alert-stock {
+  background: #131622;
+  border: 1px solid var(--border-premium);
+  color: #fff;
+  padding: 16px 24px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   6. MENÚ HAMBURGUESA RESPONSIVE & BREAKPOINTS MÓVILES
+   ========================================================================== */
+.menu-hamburguesa {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 100;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-premium);
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 8;
+}
+
+@media (max-width: 992px) {
+  .menu-hamburguesa {
+    display: flex; /* Activa el gatillo hamburguesa */
+  }
+  .admin-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 20px 0 40px rgba(0,0,0,0.7);
+  }
+  .admin-sidebar.visible {
+    transform: translateX(0); /* Despliegue fluido lateral */
+  }
+  .admin-main {
+    margin-left: 0;
+    width: 100%;
+    padding-top: 60px;
+  }
+  .admin-header {
+    padding: 20px 24px;
+  }
+  .admin-content {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-view-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .admin-btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr; /* Colapsa inputs del modal a una sola columna */
+  }
+  .admin-modal form {
+    padding: 20px;
+  }
+}
